@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaliação Pré-Anestésica</title>
+<meta name="theme-color" content="#17744a"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Pré-Anestésica">
+<meta name="description" content="Aplicativo para o anestesiologista preencher a avaliação pré-anestésica no celular, com cálculo de IMC e peso corrigido, exame físico normal automático e geração da ficha em PDF para compartilhar. Não guarda dados.">
+<style>
+:root{--bg:#f2f5f3;--c:#fff;--t:#15211b;--m:#5a6a62;--a:#17744a;--a2:#dff1e7;--b:#d3dcd7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--c:#18201c;--t:#e7efea;--m:#98a79f;--a:#4cc38a;--a2:#17392a;--b:#2c3832;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1512;--c:#18201c;--t:#e7efea;--m:#98a79f;--a:#4cc38a;--a2:#17392a;--b:#2c3832;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 12px 110px}
+h1{font:700 20px/1.2 Georgia,serif;margin:16px 0 2px}p.s{margin:0 0 12px;color:var(--m);font-size:13px}
+details.cd{background:var(--c);border:1px solid var(--b);border-radius:12px;margin:10px 0;padding:0 12px}
+summary{font-weight:650;padding:13px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"＋";color:var(--a)}details[open] summary::after{content:"－"}
+details>div,details>label,details>.g{margin-bottom:12px}
+.g{display:flex;flex-wrap:wrap;gap:6px}.h{font-size:12px;font-weight:700;color:var(--m);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.04em;width:100%}
+.ch input{position:absolute;opacity:0;pointer-events:none}
+.ch span{display:inline-block;padding:9px 12px;border:1px solid var(--b);border-radius:20px;font-size:14px;background:var(--bg);user-select:none}
+.ch input:checked+span{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+.f{display:block;margin:8px 0}.f b{display:block;font-size:12px;color:var(--m);margin-bottom:3px;font-weight:600}
+input[type=text],input[type=date],input[type=number],textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.row{display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap}.row input[type=text]{flex:1;min-width:90px}.q{max-width:80px}
+button{font:inherit;border:0;border-radius:10px;padding:12px 14px;background:var(--a);color:#fff;font-weight:650}button.o{background:var(--a2);color:var(--a)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--c);border-top:1px solid var(--b)}.bar button:first-child{flex:1}
+#msg{font-size:13px;color:var(--m);margin-top:6px}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:9}#sh.hide{display:none}.shc{background:var(--c);width:100%;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0}
+#tst{position:fixed;left:12px;right:12px;bottom:84px;background:#8a1c12;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.hide{display:none!important}.sec{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:16px;margin:14px 0}
+.av{display:flex;gap:10px;align-items:flex-start}.av .e{font-size:30px;line-height:1}.bub{background:var(--a2);border-radius:4px 14px 14px 14px;padding:10px 12px}
+.fl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fl span{font-size:12px;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:5px 9px}
+.ch.sg span{outline:2px dashed #d98a00;outline-offset:2px}input.sg,textarea.sg{border:2px dashed #d98a00}button:disabled{opacity:.5}
+#ori h3{font-size:14px;margin:0 0 6px}.rs{font-weight:650;padding:10px 12px;background:var(--a2);border-radius:10px;margin-bottom:10px}
+.al{background:#fde8e6;color:#8a1c12;border-left:5px solid #d93025;border-radius:10px;padding:10px 12px;margin-bottom:10px}.al .ai{margin-top:5px;font-weight:600}.al .ai::before{content:"● "}
+.gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.cx{border:1px solid var(--b);border-radius:10px;padding:10px}
+.it{font-size:14px;padding:5px 8px;margin:4px 0;border-radius:6px;border-left:4px solid}.n-alto{border-color:#d93025;background:#fde8e6;color:#8a1c12;font-weight:600}.n-medio{border-color:#e0a100;background:#fff4d6;color:#6b4e00}.n-ok{border-color:#2e9d5b}
+.lg{font-size:12px;color:var(--m);margin-top:8px}
+</style></head><body>
+<h1>Avaliação Pré-Anestésica</h1>
+<div id="intro" class="sec"><div class="av"><div class="e">👩‍💼</div><div class="bub" id="greet"></div></div>
+<div class="g" style="margin:14px 0 8px"><div class="h">Exame físico</div><label class=ch><input type=checkbox data-k="ef0" data-g="ief" data-m="r"><span>Exame físico normal</span></label><label class=ch><input type=checkbox data-k="ef1" data-g="ief" data-m="r"><span>Digitar o exame físico</span></label></div>
+<div class="row"><button id="man">Iniciar avaliação</button></div><div id="msg"></div></div>
+<div id="inst" class="sec hide"><b>📲 Instale no celular</b><p class="s" id="insttx" style="margin:6px 0 10px">Use como aplicativo, com ícone na tela inicial e funcionando sem internet.</p><div class="row"><button id="instb" class="hide">Instalar aplicativo</button></div></div>
+<div id="form" class="hide"><p class="s">Revise e complete. Nada é salvo: os dados ficam só neste aparelho até você gerar o PDF.</p><div id="app"></div></div>
+<div id="tst" class="hide"></div><div class="bar hide" id="bar"><button id="go">📄 Gerar PDF da ficha</button><button class="o" id="clr">Novo</button></div>
+<div id="sh" class="hide"><div class="shc"><b>PDF pronto ✓</b><p class="s" id="shn" style="margin:6px 0 12px"></p><div class="row"><button id="shs">📤 Compartilhar</button><button class="o" id="shd">⬇️ Baixar</button><button class="o" id="shx">Fechar</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),K=k=>!!document.querySelector('[data-k="'+k+'"]')?.checked,V=i=>(document.getElementById(i)?.value||'').trim();
+const ch=(k,l,g,m)=>`<label class=ch><input type=checkbox data-k="${k}"${g?` data-g="${g}" data-m="${m}"`:''}><span>${l}</span></label>`;
+const chs=(a,p,g,m)=>a.map((l,i)=>ch(p+i,l,g,m)).join('');
+const inp=(id,l,t='text')=>`<label class=f><b>${l}</b><input id=${id} type=${t}></label>`;
+const ta=(id,l,r=2)=>`<label class=f><b>${l}</b><textarea id=${id} rows=${r}></textarea></label>`;
+const sec=(t,b,o)=>`<details class=cd${o?' open':''}><summary>${t}</summary>${b}</details>`;
+const gr=(t,b)=>`<div class=g><div class=h>${t}</div>${b}</div>`;
+const COLS=[[['Neuro Psiquiátrico','neu',['NDN','Cefaleia','Convulsão','Distúrbios Psiquiátricos','AVC','Parestesias','Outros'],'n'],['Hematológico','hem',['NDN','Anemia','Distúrbios Hemostasia','Transfusão Anterior','Outros'],'n'],['Músculo Esquelético','mus',['NDN','Dor Lombar','Músculo Distrofia','Artrite','Outros'],'n']],
+[['Respiratório','res',['NDN','Ivas recente','Apnéia do Sono (Roncos)','Fumo','Bronquite (Tosse)','Asma','Tuberculose pulmonar','Dispnéia','DPOC','Outros'],'n'],['Otorrino / Oftalmos','oto',['NDN','Glaucoma','Lente de Contato','Zumbido','Outros'],'n']],
+[['Cárdio Vascular','car',['NDN','HAS','Síncope','Palpitações','Arritmia','Marca passo','Precordialgia','Coronariopatia (IAM)','ICC','Edema','Varizes MM II','Outros'],'n'],['Processo Mitótico','mit',['NDN','Sim','Não','Químio','Rádio'],'n']],
+[['Digestivo/Hepático/Nutrição','dig',['NDN','Hérnia de Hiato','RGE','Gastrite','UP','Icterícia','Hepatite','Cirrose','Álcool','Drogas','Outros'],'n'],['Gravidez','gra',['Sim IG','Não','Não se aplica'],'r']],
+[['Renal/Metabólico/Endócrino','ren',['NDN','Diabetes','Disfunção Tireoidiana','Cálculo Renal','Insf. Renal','Diálise','Imunossupressão','Outros'],'n'],['Criança abaixo de 01 - ano','cri',['NDN','TERMO','Pré TERMO'],'r'],['Atividade Física','ati',['Sim','Não'],'r']]];
+const LAB=[['hb','Hb'],['ht','Ht'],['leu','Leuco'],['plq','Plaq'],['tp','TP'],['ttp','TTPa'],['inr','INR'],['fib','Fibrinogênio'],['na','Na'],['k','K'],['ca','Ca'],['mg','Mg'],['gli','Glicemia'],['ure','Uréia'],['cr','Cr']];
+const EV=['Nenhum','Dor Pós-Operatória','Náusea/Vômito','Tremores','Formigamentos','Alteração do Comportamento','Consciência Transoperatória','Via Aérea Difícil','Rouquidão/Dor de Garganta'];
+const PC=[['Broncoaspiração','Risco de Broncoaspiração'],['Via Aérea Difícil','Risco de Via Aérea Difícil'],['Sangramento','Risco de Sangramento'],['Trombose Venosa','Risco de Trombose Venosa']];
+const AN=['Endovenosa','Oral','Bloqueio do neuroeixo','Bloqueio periférico','Analgesia controlada pelo paciente','Não se aplica'];
+const TEC=['Anestesia Geral','Anestesia Regional','Anestesia Local','Sedação'];
+const now=new Date(),p2=n=>String(n).padStart(2,'0');
+const A=[
+sec('1. Paciente e cirurgia',inp('nome','Nome')+`<div class=r2>${inp('nasc','Nascimento','date')}${inp('reg','Registro')}</div><div class=r2>${inp('conv','Convênio')}${inp('leito','Leito')}</div><div class=r3>${inp('alt','Altura (cm)','number')}${inp('peso','Peso (kg)','number')}${inp('pcor','Corrigido (kg)','number')}</div>${gr('Sexo (peso ideal – Devine)',chs(['Masculino','Feminino'],'sx','sx','r'))}${gr('Fator do peso corrigido',chs(['0,25','0,40'],'fk','fk','r'))}<div id=imc class=s style="font-weight:600;color:var(--a)"></div>${inp('hosp','Hospital')}${inp('cirg','Cirurgião')}`+gr('Tipo',chs(['Eletiva','Urgência','Emergência'],'tp','tp','r'))+gr('Acomodação',chs(['Coletiva','Individual'],'ac','ac','r'))+ta('cir','Cirurgia(s) proposta(s)')+gr('Acesso venoso',ch('av0','Puncionar acesso venoso periférico – Jelco nº 20'))+gr('Lado do membro superior',chs(['Direito','Esquerdo'],'lv','lv','r')),1),
+sec('2. Anestesias prévias e eventos',gr('Anestesias prévias',ch('apn','Nenhuma'))+ta('aprev','Detalhes')+gr('Eventos adversos',chs(EV,'ev'))+gr('Histórico familiar',ch('hf0','Nenhum')+ch('hf1','Outro'))+inp('hfx','Histórico familiar (detalhe)')),
+sec('3. Doenças atuais',`<div class=row><button class=o id=ndn>Marcar NDN em tudo</button></div>`+COLS.flat().map(([t,c,l,m])=>gr(t,chs(l,c,'d'+c,m))).join('')+ta('dout','Detalhar "Outros" (vai nas Observações, não sai no PDF)')),
+sec('4. Medicações e alergias',ta('med','Medicações (nome, dose)',3)+gr('Alergias',chs(['Desconhece','Sim','Medicação','Látex','Alimentos'],'al'))+ta('alx','Detalhe da alergia')),
+sec('5. Exame físico e via aérea',gr('',ch('efn','Sem alterações'))+`<div class=r2>${inp('pas','PA sistólica','number')}${inp('pad','PA diastólica','number')}${inp('fc','FC (bpm)','number')}${inp('fr','FR (mpm)','number')}${inp('tmp','T (ºC)','number')}</div>`+ta('efx','Observações do exame físico')+gr('Dor – adulto (0–10)',chs([...Array(11).keys()],'da','da','r'))+gr('Dor – criança (0–5)',chs([...Array(6).keys()],'dc','dc','r'))+gr('Via aérea',ch('pnc','Paciente não colaborativo'))+gr('Prótese dentária',chs(['Não se aplica','Retirada'],'pr','pr','r'))+gr('Mallampati',chs(['1','2','3','4'],'ml','ml','r'))+gr('Distância tireomentoniana',chs(['> 12,5 cm (normal)','< 12,5 cm (reduzida)'],'dt','dt','r'))+gr('Estado de dentição',chs(['Bom','Regular','Comprometido'],'de','de','r'))),
+sec('6. Exames complementares',gr('',ch('exn','Não se aplica'))+inp('ecg','ECG')+inp('eco','Ecocardiograma')+inp('erg','Teste ergométrico')+inp('rx','RX de tórax')+inp('eou','Outros')+`<div class=r3>${LAB.map(([i,l])=>inp('l_'+i,l)).join('')}</div>`+gr('Outras especialidades',ch('osn','Não se aplica'))+ta('osx','Avaliação/recomendações')),
+sec('7. Pontos críticos',PC.map(([a,l],i)=>`<div class=row><b style="min-width:100%">${l}</b>${chs(['Não','Sim'],'pc'+i+'_','pc'+i,'r')}<input type=text id=pm${i} placeholder="Motivo"></div>`).join('')+inp('pco','Outros')),
+sec('8. Hemocomponentes, pós-op e jejum',gr('Hemocomponentes',ch('hmn','Não'))+['C. Hemácias','Plasma','Plaquetas'].map((l,i)=>`<div class=row>${ch('hm'+i,l)}<input class=q type=text id=hq${i} placeholder="qtd"></div>`).join('')+`<div class=row>${ch('hmo','Outros')}<input type=text id=hox></div>`+gr('Pós-operatório',chs(['UTI','Internamento','Ambulatorial'],'po','po','r'))+`<div class=r2>${inp('js','Jejum sólido (hh:mm)')}${inp('jl','Jejum líquido (hh:mm)')}</div>`),
+sec('9. Plano e assinatura',ta('ann','Observações (só na tela, não saem no PDF)',3)+gr('Analgesia pós-operatória',chs(AN,'an'))+gr('Classificação ASA',chs(['I','II','III','IV','V','Emergência'],'as','as','r'))+gr('Técnica proposta',chs(TEC,'te'))+inp('dr','Nome do médico anestesiologista')+inp('crm','CRM')+`<div class=r2>${inp('dd','Data','date')}${inp('hh','Hora','time')}</div>`+inp('car','Carimbo'),1),
+sec('10. Observações',`<div id=obs></div><p class=s>Itens marcados ao longo da ficha. O pedido de acesso venoso também sai nas anotações do PDF.</p>`,1)
+].join('');
+$('#app').innerHTML=A;document.querySelector('[data-k="fk1"]').checked=true;
+const calc=()=>{const h=+V('alt'),w=+V('peso'),o=$('#imc'),e=$('#pcor');if(!h||!w){o.textContent='';return}const im=w/((h/100)**2);let t='IMC '+im.toFixed(1)+' kg/m²';if(im>=30){const m=K('sx0'),f=K('sx1');if(!m&&!f)t+=' · marque o sexo para calcular o peso corrigido';else{const pi=m?50+.906*(h-152.4):45.5+.906*(h-152.4),fa=K('fk0')?.25:.4,pc=pi+fa*(w-pi);t+=' · peso ideal '+pi.toFixed(1)+' kg · corrigido (fator '+fa+') '+pc.toFixed(1)+' kg';e.value=pc.toFixed(1);e.dataset.auto=1}}else{t+=' · IMC < 30: peso corrigido não necessário';if(e.dataset.auto){e.value='';e.dataset.auto=''}}o.textContent=t.replace(/(\d)\./g,'$1,')};
+const oc=ev=>{if(ev.target.id==='pcor'){ev.target.dataset.auto='';return}calc();obs()};
+function obs(){const o=document.getElementById('obs');if(!o)return;const lado=K('lv0')?' no membro superior direito':K('lv1')?' no membro superior esquerdo':'',it=[];if(K('av0'))it.push(['alto','Puncionar acesso venoso periférico com Jelco nº 20'+lado+' (também sai nas anotações do PDF)']);const an=V('ann'),dt=V('dout');if(an)it.push(['medio',an]);if(dt)it.push(['medio','Doenças – outros: '+dt]);o.textContent='';if(!it.length)return;const c=document.createElement('div');c.className='cx';c.style.marginBottom='10px';const h=document.createElement('h3');h.textContent='📝 Observações';c.append(h);it.forEach(([n,t])=>{const d=document.createElement('div');d.className='it n-'+n;d.textContent=t;c.append(d)});o.append(c)}
+let efOk=false;const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function efNormal(){if(!K('ef0')||efOk)return;efOk=true;const S=(i,v)=>{const e=document.getElementById(i);e.value=v;e.classList.remove('sg')};S('pas',rnd(110,130));S('pad',rnd(65,85));S('fc',rnd(50,85));S('fr',rnd(12,20));S('tmp',(rnd(355,365)/10).toFixed(1));S('efx','RCR em 2T BNF S/S\nMV+ em AHT S/RA');document.querySelector('[data-k="efn"]').checked=true}document.addEventListener('input',oc);document.addEventListener('change',oc);
+$('#dd').value=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate());$('#hh').value=p2(now.getHours())+':'+p2(now.getMinutes());
+const excl=t=>{const g=t.dataset?.g;if(!g||!t.checked)return;const c=g.slice(1);document.querySelectorAll(`[data-g="${g}"]`).forEach(o=>{if(o===t)return;if(t.dataset.m==='r'||t.dataset.k===c+'0'||o.dataset.k===c+'0')o.checked=false})};
+document.addEventListener('change',e=>{const t=e.target;t.closest?.('.ch')?.classList.remove('sg');excl(t);const k=t.dataset?.k;if(t.checked&&/^lv\d$/.test(k))document.querySelector('[data-k="av0"]').checked=true;if(k==='av0'&&!t.checked)document.querySelectorAll('[data-g="lv"]').forEach(o=>o.checked=false)});document.addEventListener('input',e=>{e.target.classList?.remove('sg');if(e.target.id==='aprev'&&e.target.value.trim())$('[data-k="apn"]').checked=false});
+$('#ndn').onclick=()=>{COLS.flat().forEach(([,c,,m])=>{if(m==='n'||c==='cri')document.querySelector(`[data-k="${c}0"]`).checked=true})};
+let clrT;$('#clr').onclick=()=>{const b=$('#clr');if(b.dataset.ok){location.reload();return}b.dataset.ok=1;b.textContent='Toque de novo para limpar';clearTimeout(clrT);clrT=setTimeout(()=>{b.dataset.ok='';b.textContent='Novo'},3500)};
+let tT;const toast=t=>{const e=$('#tst');e.textContent=t;e.classList.remove('hide');clearTimeout(tT);tT=setTimeout(()=>e.classList.add('hide'),5000)};
+const msg=t=>$('#msg').textContent=t;
+const h0=now.getHours();$('#greet').textContent=(h0<12?'Bom dia':h0<18?'Boa tarde':'Boa noite')+', doutor(a)! Vamos iniciar a avaliação pré-anestésica. Como está o exame físico do paciente? Se estiver normal, eu já preencho os sinais vitais e a ausculta para você.';
+const view=f=>{$('#intro').classList.toggle('hide',!!f);$('#form').classList.toggle('hide',!f);$('#bar').classList.toggle('hide',!f);scrollTo(0,0)};
+$('#man').onclick=()=>{efNormal();obs();view(1)};
+const DEC=/^(as|pc|te|an|po|hm)/;
+const lb=e=>e.closest('label')?.querySelector('b')?.textContent||((e.closest('.row')?.querySelector('b,span')?.textContent||'')+' '+(e.placeholder||''));
+const cat=()=>[...document.querySelectorAll('#app [data-k]')].map(i=>i.dataset.k+' = '+(i.closest('.g')?.querySelector('.h')?.textContent||i.closest('.row')?.querySelector('b')?.textContent||i.closest('details').querySelector('summary').textContent)+' > '+i.nextElementSibling.textContent).join('\n');
+const fcat=()=>[...document.querySelectorAll('#app input[id],#app textarea[id]')].map(e=>e.id+' = '+lb(e).trim()).join('\n');
+
+const fd=s=>s?s.split('-').reverse().join('/'):'';
+const BX=[{"tp0":[188,254,12,12],"tp1":[257,254,13,12],"tp2":[344,254,12,12],"ac0":[837,262,13,13],"ac1":[909,262,12,13],"apn":[174,421,12,12],"ev0":[189,521,12,12],"ev1":[273,521,12,12],"ev2":[444,521,12,12],"ev3":[592,521,12,12],"ev4":[700,521,12,12],"ev5":[839,521,12,12],"ev6":[189,542,12,12],"ev7":[444,542,12,12],"ev8":[592,542,12,12],"hf0":[189,560,12,12],"hf1":[273,560,12,12],"neu0":[176,619,13,13],"neu1":[176,639,12,12],"neu2":[176,659,12,11],"neu3":[176,678,12,12],"neu4":[176,698,12,11],"neu5":[176,717,12,12],"neu6":[176,737,12,11],"hem0":[176,774,12,12],"hem1":[176,794,12,11],"hem2":[176,813,12,12],"hem3":[176,833,12,11],"hem4":[176,852,12,12],"mus0":[176,891,12,12],"mus1":[176,911,12,12],"mus2":[176,930,12,12],"mus3":[176,950,12,12],"mus4":[176,969,12,12],"res0":[365,620,12,11],"res1":[365,639,12,12],"res2":[365,659,12,11],"res3":[365,678,12,12],"res4":[365,698,12,11],"res5":[365,717,12,12],"res6":[365,737,12,11],"res7":[365,756,12,11],"res8":[365,775,12,11],"res9":[365,794,12,12],"oto0":[365,842,12,11],"oto1":[365,861,12,12],"oto2":[365,881,12,12],"oto3":[365,900,12,12],"oto4":[365,920,12,11],"car0":[555,619,12,11],"car1":[555,638,12,12],"car2":[555,658,12,11],"car3":[555,677,12,12],"car4":[555,697,12,11],"car5":[555,716,12,12],"car6":[555,736,12,11],"car7":[555,754,12,12],"car8":[555,773,12,12],"car9":[555,793,12,12],"car10":[555,812,12,12],"car11":[555,831,12,12],"mit0":[555,874,12,11],"mit1":[555,893,12,12],"mit2":[555,913,12,12],"mit3":[555,932,12,12],"mit4":[555,952,12,12],"dig0":[730,619,12,11],"dig1":[730,638,12,12],"dig2":[730,658,12,11],"dig3":[730,677,12,12],"dig4":[730,697,12,11],"dig5":[730,716,12,12],"dig6":[730,736,12,11],"dig7":[730,754,12,12],"dig8":[730,773,12,12],"dig9":[730,793,12,12],"dig10":[730,812,12,12],"gra0":[730,858,12,12],"gra1":[730,877,12,12],"gra2":[730,896,12,11],"ren0":[924,619,13,11],"ren1":[924,638,13,12],"ren2":[924,658,13,11],"ren3":[924,677,13,12],"ren4":[924,697,13,11],"ren5":[924,716,13,12],"ren6":[924,736,13,11],"ren7":[924,754,13,12],"cri0":[924,801,13,12],"cri1":[924,821,13,12],"cri2":[924,841,13,12],"ati0":[924,900,13,12],"ati1":[924,920,13,11],"al0":[116,1078,12,12],"al1":[228,1078,12,12],"al2":[284,1078,13,12],"al3":[387,1078,13,12],"al4":[456,1078,12,12],"efn":[162,1199,12,11],"pnc":[55,1418,23,23],"pr0":[55,1504,23,23],"pr1":[55,1536,23,24],"dt0":[838,1532,23,23],"dt1":[838,1558,23,23],"de0":[246,1610,23,23],"de1":[348,1610,23,23],"de2":[472,1610,23,23]},{"exn":[225,64,11,12],"osn":[378,311,11,11],"pc0_0":[270,441,12,12],"pc0_1":[326,441,11,12],"pc1_0":[271,468,11,11],"pc1_1":[326,468,11,11],"pc2_0":[271,495,11,11],"pc2_1":[326,495,11,11],"pc3_0":[271,521,11,10],"pc3_1":[326,521,11,10],"hmn":[260,620,12,11],"hm0":[343,620,11,11],"hm1":[540,620,12,11],"hm2":[708,620,11,11],"hmo":[888,620,11,11],"po0":[286,682,12,12],"po1":[504,682,12,12],"po2":[718,682,12,12],"an0":[340,1092,23,23],"an1":[485,1092,23,23],"an2":[567,1092,23,23],"an3":[792,1092,23,23],"an4":[340,1122,23,23],"an5":[792,1122,23,23],"as0":[239,1184,23,23],"as1":[301,1184,23,23],"as2":[366,1184,24,23],"as3":[435,1184,23,23],"as4":[507,1184,23,23],"as5":[562,1184,23,23],"te0":[305,1283,20,20],"te1":[483,1283,19,20],"te2":[690,1283,20,20],"te3":[866,1283,20,20]}];
+const imgURL=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('modelo da ficha não carregou');const b=await r.blob();return await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)})};
+async function pdf(){
+const {jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'}),s=841.89/1680,ox=(595.28-1157*s)/2;
+const [im1,im2]=await Promise.all([imgURL('ficha-frente.jpg'),imgURL('ficha-verso.jpg')]);
+const X=v=>ox+v*s,Y=v=>v*s,ink=()=>{d.setTextColor(20,45,140);d.setDrawColor(20,45,140)};
+const T=(t,x,y,z=17,al)=>{t=String(t);d.setFont('helvetica','normal');d.setFontSize(z*s);d.text(t,X(x),Y(y),al?{align:al}:undefined)};
+const fit=(t,x,y,w,z=17,al)=>{t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return;d.setFont('helvetica','normal');for(;z>8;z-=.5){d.setFontSize(z*s);if(d.getTextWidth(t)<=w*s)break}T(t,al==='right'?x+w:al==='center'?x+w/2:x,y,z,al)};
+const ML=(t,x,y,w,n,lh,z=17)=>{t=String(t||'').trim();if(!t)return;d.setFont('helvetica','normal');let ls;for(;;z-=.5){d.setFontSize(z*s);ls=d.splitTextToSize(t,w*s);if(ls.length<=n||z<=9)break}ls.slice(0,n).forEach((l,i)=>T(l,x,y+i*lh,z))};
+const CB=(pg,k)=>{const b=BX[pg][k];if(!b||!K(k))return;const [x,y,w,h]=b,p=2;d.setLineWidth(1.1);d.line(X(x+p),Y(y+p),X(x+w-p),Y(y+h-p));d.line(X(x+w-p),Y(y+p),X(x+p),Y(y+h-p))};
+const O=(x,y,r)=>{d.setLineWidth(1.2);d.circle(X(x),Y(y),r*s,'S')};
+const fd=v=>v?v.split('-').reverse():['','',''];
+// ===== Frente
+d.addImage(im1,'JPEG',ox,0,1157*s,1680*s);ink();
+Object.keys(BX[0]).forEach(k=>CB(0,k));
+fit(V('nome'),366,85,478);
+const nasc=V('nasc'),[dd,mm,aa]=fd(nasc);fit(dd,472,119,62,17,'center');fit(mm,543,119,68,17,'center');fit(aa,617,119,64,17,'center');
+let idade='';if(nasc){const b=new Date(nasc+'T12:00');let a=now.getFullYear()-b.getFullYear();if(now<new Date(now.getFullYear(),b.getMonth(),b.getDate()))a--;idade=a+' anos'}
+fit(idade,745,119,100);fit(V('conv'),392,153,452);fit(V('reg'),382,185,236);fit(V('leito'),688,186,156);
+fit(V('alt'),1050,238,44,16,'right');fit(V('peso'),1050,274,44,16,'right');fit(V('pcor').replace('.',','),1062,310,32,16,'right');
+ML(V('cir'),44,292,688,3,33);fit(V('hosp'),812,318,172);fit(V('cirg'),818,358,298);
+ML(V('aprev'),260,431,852,3,32);fit(V('hfx'),295,570,818);
+ML(V('med'),135,1026,978,2,31);ML(V('alx'),50,1108,1060,2,30);
+ML(V('efx'),63,1234,455,2,34);fit(V('pas'),585,1230,72,17,'center');fit(V('pad'),678,1230,82,17,'center');fit(V('fc'),874,1229,182,17,'center');fit(V('fr'),577,1270,184,17,'center');fit(V('tmp').replace('.',','),861,1268,195,17,'center');
+for(let i=0;i<11;i++)if(K('da'+i))O(333+28.4*i,1325,11);
+[798,847,896,945,994,1043].forEach((x,i)=>{if(K('dc'+i))O(x,1325,25)});
+[367,461,550,634].forEach((x,i)=>{if(K('ml'+i))O(x,1428,17)});
+// ===== Verso
+d.addPage();d.addImage(im2,'JPEG',ox,0,1157*s,1680*s);ink();
+Object.keys(BX[1]).forEach(k=>CB(1,k));
+fit(V('ecg'),122,106,712);fit(V('eco'),196,140,638);fit(V('erg'),202,209,632);fit(V('rx'),170,244,664);fit(V('eou'),138,277,696);
+const LB=[['hb','ht','leu','plq','tp','ttp','inr','fib'],['na','k','ca','mg','gli','ure','cr']],R=[56,84,113,142,171,200,228,257,286];
+LB.forEach((c,ci)=>c.forEach((id,ri)=>fit(V('l_'+id),ci?1046:900,(R[ri]+R[ri+1])/2+6,ci?66:72,15,'right')));
+fit(V('osx'),50,380,1060);
+[0,1,2,3].forEach(i=>fit(V('pm'+i),442,448+i*26.7,672));fit(V('pco'),145,554,968);
+[[443,'hq0'],[610,'hq1'],[792,'hq2']].forEach(([x,id])=>fit(V(id),x,630,44,16,'center'));fit(V('hox'),950,630,166);
+const jj=v=>(v||':').split(':');[[V('js'),224,285],[V('jl'),527,588]].forEach(([v,a,b])=>{const [h,m]=jj(v);fit(h,a,754,49,17,'center');fit(m,b,754,50,17,'center')});
+const lado=K('lv0')?' no membro superior direito':K('lv1')?' no membro superior esquerdo':'';if(K('av0'))ML('Puncionar acesso venoso periférico com Jelco nº 20'+lado+'.',50,882,1060,1,35);
+fit(V('dr'),60,1385,780);fit(V('crm'),860,1385,240);
+const [d2,m2,a2]=fd(V('dd')),hm=V('hh').split(':');fit(d2,95,1463,71,17,'center');fit(m2,172,1463,71,17,'center');fit(a2,249,1463,72,17,'center');fit(hm[0]||'',404,1463,60,17,'center');fit(hm[1]||'',482,1463,61,17,'center');fit(V('car'),753,1463,350);
+return d.output('blob')}
+
+let pdfB=null,pdfN='';const shw=v=>$('#sh').classList.toggle('hide',!v);
+$('#go').onclick=async()=>{if(!window.jspdf)return toast('A biblioteca de PDF ainda não carregou. Abra o app uma vez com internet e tente de novo.');
+const g=$('#go');g.disabled=true;g.textContent='Gerando…';
+try{pdfB=await pdf();pdfN='avaliacao-pre-anestesica-'+(V('nome').normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'paciente')+'.pdf';$('#shn').textContent=pdfN;shw(1)}catch(e){toast('Erro ao gerar PDF: '+(e?.message||e))}finally{g.disabled=false;g.textContent='📄 Gerar PDF da ficha'}};
+const baixar=()=>{const u=URL.createObjectURL(pdfB),a=document.createElement('a');a.href=u;a.download=pdfN;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+$('#shs').onclick=async()=>{if(!pdfB)return;const f=new File([pdfB],pdfN,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Avaliação pré-anestésica'});shw(0)}catch(e){if(e.name!=='AbortError')toast('Não consegui compartilhar. Use Baixar.')}}else{toast('Este aparelho não compartilha arquivos daqui. Use Baixar.')}};
+$('#shd').onclick=()=>{if(pdfB){baixar();shw(0)}};$('#shx').onclick=()=>shw(0);
+// Instalação (PWA)
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const iOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let dip=null;
+if(!standalone){if(iOS){$('#inst').classList.remove('hide');$('#insttx').textContent='No iPhone: toque em Compartilhar (quadrado com seta) e depois em “Adicionar à Tela de Início”.'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#inst').classList.remove('hide');$('#instb').classList.remove('hide')})}
+$('#instb').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice.catch(()=>{});dip=null;$('#inst').classList.add('hide')};
+addEventListener('appinstalled',()=>$('#inst').classList.add('hide'));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
